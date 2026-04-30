@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eminent Supplies — Premium Electrical Solutions · Sharjah</title>
+  <meta name="description" content="Eminent Supplies — Luxury electrical supply agency in Sharjah. Premium cables, switchgear, lighting, and industrial components. 4.9★ rated. Industrial Area 15."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Tajawal:wght@200;300;400;500;700&family=Tenor+Sans&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --obsidian:#0f1419;
+      --dark:#1a1f2e;
+      --dark2:#242d3d;
+      --dark3:#2d3748;
+      --titanium:#c0c5d0;
+      --silver:#e8eef5;
+      --blue:#0066cc;
+      --blue-light:#0080ff;
+      --blue-bright:#00a8ff;
+      --gold:#d4af37;
+      --accent:#ffa500;
+      --text:#1a1f2e;
+      --text-light:#6b7280;
+      --white:#fafafa;
+      --border:rgba(0,0,0,.1);
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Tenor Sans',serif;background:var(--white);color:var(--text);overflow-x:hidden;cursor:none}
+    *{cursor:none}
+    ::-webkit-scrollbar{width:3px}
+    ::-webkit-scrollbar-track{background:var(--silver)}
+    ::-webkit-scrollbar-thumb{background:var(--blue);border-radius:2px}
+    
+    /* CURSOR */
+    #dot{width:7px;height:7px;background:var(--blue);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;box-shadow:0 0 12px rgba(0,102,204,.3)}
+    #ring{width:30px;height:30px;border:1.5px solid rgba(0,102,204,.4);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transition:width .3s,height .3s,border-color .3s}
+    
+    /* NAV */
+    #nav{position:fixed;top:0;left:0;right:0;z-index:900;height:74px;display:flex;align-items:center;justify-content:space-between;padding:0 60px;transition:all .4s;background:transparent}
+    #nav.stuck{background:rgba(15,20,25,.97);backdrop-filter:blur(24px);border-bottom:1px solid rgba(0,0,0,.1)}
+    .logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+    .logo-emblem{width:42px;height:42px;position:relative}
+    .logo-emblem svg{width:42px;height:42px}
+    .logo-words .en{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:var(--obsidian);letter-spacing:.08em;display:block}
+    .logo-words .ar{font-family:'Tajawal',sans-serif;font-size:.75rem;font-weight:300;color:var(--blue);display:block;margin-top:1px;letter-spacing:.05em}
+    .nav-mid{display:flex;gap:36px}
+    .nav-mid a{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(0,0,0,.5);text-decoration:none;font-weight:400;font-family:'Tenor Sans',serif;transition:color .3s;position:relative}
+    .nav-mid a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--blue);transition:width .3s}
+    .nav-mid a:hover{color:var(--blue)}
+    .nav-mid a:hover::after{width:100%}
+    .nav-right{display:flex;align-items:center;gap:16px}
+    .nav-phone{font-family:'Cormorant Garamond',serif;font-size:.85rem;color:rgba(0,0,0,.55);text-decoration:none;font-weight:400;transition:color .3s;letter-spacing:.06em}
+    .nav-phone:hover{color:var(--blue)}
+    .nav-cta{background:var(--blue);color:var(--white);padding:10px 26px;font-family:'Tenor Sans',serif;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:all .3s;position:relative;overflow:hidden}
+    .nav-cta::before{content:'';position:absolute;inset:0;background:var(--blue-light);transform:translateX(-100%);transition:transform .3s}
+    .nav-cta:hover::before{transform:translateX(0)}
+    .nav-cta span{position:relative;z-index:1}
+    .ham{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px}
+    .ham span{width:22px;height:1px;background:rgba(0,0,0,.7);display:block;transition:all .3s}
+    
+    /* MOBILE MENU */
+    .mob{display:none;position:fixed;inset:0;z-index:890;background:var(--white);flex-direction:column;align-items:flex-start;justify-content:center;padding:60px}
+    .mob.on{display:flex}
+    .mob a{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:400;color:var(--obsidian);text-decoration:none;line-height:1.3;transition:color .3s}
+    .mob a:hover{color:var(--blue)}
+    .mob-ar{font-family:'Tajawal',sans-serif;font-size:1.2rem;color:rgba(0,0,0,.3);margin-top:4px;display:block}
+    .mob-x{position:absolute;top:24px;right:24px;background:none;border:none;color:rgba(0,0,0,.5);font-size:1.3rem}
+    .mob-foot{margin-top:40px;padding-top:28px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
+    .mob-foot a{font-size:.85rem;color:rgba(0,0,0,.35);text-decoration:none}
+    
+    /* HERO */
+    #hero{height:100vh;min-height:700px;position:relative;display:flex;align-items:center;overflow:hidden;background:var(--obsidian)}
+    .hero-bg{position:absolute;inset:0}
+    .hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.15;transform:scale(1.06);animation:drift 18s ease-in-out infinite alternate}
+    .hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(15,20,25,.98) 0%,rgba(15,20,25,.85) 45%,rgba(0,102,204,.08) 100%)}
+    .hero-pattern{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230066cc' stroke-width='0.3' opacity='0.08'%3E%3Cpolygon points='40,2 78,21 78,59 40,78 2,59 2,21'/%3E%3Cpolygon points='40,14 66,27 66,53 40,66 14,53 14,27'/%3E%3Cpolygon points='40,26 54,33 54,47 40,54 26,47 26,33'/%3E%3Cline x1='40' y1='2' x2='40' y2='78'/%3E%3Cline x1='2' y1='40' x2='78' y2='40'/%3E%3Cline x1='2' y1='21' x2='78' y2='59'/%3E%3Cline x1='78' y1='21' x2='2' y2='59'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none;z-index:1}
+    .hero-accent{position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(to bottom,transparent,var(--blue),transparent);z-index:2}
+    .hero-bottom-line{position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(to right,var(--blue),transparent);z-index:2}
+    .hero-wrap{position:relative;z-index:3;max-width:1300px;margin:0 auto;padding:0 60px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+    .hero-left{animation:fadeUp .9s ease both}
+    .hero-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+    .hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--blue);box-shadow:0 0 8px rgba(0,102,204,.3)}
+    .hero-eyebrow span{font-size:.62rem;letter-spacing:.38em;text-transform:uppercase;color:var(--blue-bright);font-weight:300}
+    .hero-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,6.5vw,6rem);font-weight:300;line-height:.98;color:var(--white);margin-bottom:10px;letter-spacing:-.01em}
+    .hero-h1 em{color:var(--blue-light);font-style:italic}
+    .hero-h1 .bold{font-weight:700}
+    .hero-desc{font-size:.88rem;font-weight:300;line-height:1.95;color:rgba(255,255,255,.45);max-width:440px;margin-bottom:44px;font-family:'Tajawal',sans-serif}
+    .hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+    .btn-orange{background:var(--blue);color:var(--white);padding:15px 38px;font-family:'Tenor Sans',serif;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;transition:all .35s;display:inline-block;position:relative;overflow:hidden}
+    .btn-orange::after{content:'';position:absolute;inset:0;background:var(--blue-light);transform:translateX(-100%);transition:transform .35s}
+    .btn-orange:hover::after{transform:translateX(0)}
+    .btn-orange span{position:relative;z-index:1}
+    .btn-ghost-w{border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.6);padding:15px 38px;font-family:'Tenor Sans',serif;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;transition:all .35s;display:inline-block}
+    .btn-ghost-w:hover{border-color:var(--blue);color:var(--blue-light)}
+    
+    /* Hero right panel */
+    .hero-right{animation:fadeIn .9s .3s ease both;display:flex;flex-direction:column;gap:14px}
+    .hero-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(20px);padding:22px 24px;display:flex;align-items:center;gap:16px;transition:all .35s;position:relative;overflow:hidden}
+    .hero-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:0;background:var(--blue);transition:width .35s}
+    .hero-card:hover::before{width:3px}
+    .hero-card:hover{border-color:rgba(0,102,204,.3);background:rgba(0,102,204,.05)}
+    .hc-icon{width:44px;height:44px;border:1px solid rgba(0,102,204,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s}
+    .hero-card:hover .hc-icon{background:rgba(0,102,204,.1);border-color:rgba(0,102,204,.5)}
+    .hc-icon svg{width:18px;height:18px;stroke:var(--blue-light);fill:none;stroke-width:1.5}
+    .hc-val{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--white);font-weight:400;display:block}
+    .hc-sub{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3);display:block;margin-top:1px}
+    
+    /* Hero stats */
+    .hero-stats{display:flex;gap:0;border:1px solid rgba(255,255,255,.07);background:rgba(0,0,0,.2);backdrop-filter:blur(20px);margin-top:48px;grid-column:1/-1}
+    .hstat{flex:1;padding:18px 24px;border-right:1px solid rgba(255,255,255,.07);text-align:center}
+    .hstat:last-child{border-right:none}
+    .hstat-n{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--blue-light);display:block;line-height:1;font-weight:600}
+    .hstat-en{font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.2);display:block;margin-top:2px}
+    
+    /* Scroll indicator */
+    .hero-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;z-index:4;animation:bounce 2s infinite}
+    .hs-line{width:1px;height:24px;background:linear-gradient(to bottom,var(--blue),transparent)}
+    .hs-text{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+    @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)};50%{transform:translateX(-50%) translateY(8px)}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px)};to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeIn{from{opacity:0};to{opacity:1}}
+    @keyframes drift{0%{transform:scale(1.06) translateX(0)};100%{transform:scale(1.06) translateX(20px)}}
+    
+    /* MARQUEE */
+    .marquee-bar{background:var(--blue);color:var(--white);padding:14px 0;overflow:hidden;position:relative;z-index:5}
+    .marquee-inner{display:flex;gap:20px;animation:marquee 30s linear infinite;white-space:nowrap;padding:0 60px}
+    .mk{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;font-weight:400}
+    .mk.arabic{font-family:'Tajawal',sans-serif;font-size:.9rem;font-weight:400}
+    .mk-sep{opacity:.5}
+    @keyframes marquee{0%{transform:translateX(0)};100%{transform:translateX(-50%)}}
+    
+    /* SERVICES */
+    #services{padding:80px 60px;background:var(--white);position:relative}
+    .wrap{max-width:1300px;margin:0 auto}
+    .sec-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+    .sec-eyebrow::before{content:'';width:24px;height:1px;background:var(--blue)}
+    .sec-eyebrow span{font-size:.62rem;letter-spacing:.38em;text-transform:uppercase;color:var(--blue);font-weight:300}
+    .sec-h{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,4rem);font-weight:300;line-height:.98;color:var(--obsidian);margin-bottom:16px;letter-spacing:-.01em}
+    .sec-h em{color:var(--blue);font-style:italic}
+    .sec-h-white{color:var(--white)}
+    .sec-p{font-size:.95rem;color:var(--text-light);max-width:600px;margin-bottom:48px;line-height:1.8}
+    
+    .svc-head{margin-bottom:60px}
+    .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+    .svc{background:var(--silver);border-radius:8px;padding:32px;transition:all .3s;position:relative;overflow:hidden;border:1px solid var(--border)}
+    .svc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+    .svc:hover::before{transform:scaleX(1)}
+    .svc:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(0,0,0,.1)}
+    .svc-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--blue);font-weight:600;margin-bottom:12px}
+    .svc-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;color:var(--obsidian);margin-bottom:12px}
+    .svc-desc{font-size:.9rem;color:var(--text-light);line-height:1.7}
+    
+    /* PRODUCTS */
+    #products{padding:80px 60px;background:var(--silver);position:relative}
+    .props-head{margin-bottom:60px}
+    .props-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+    .prop{background:var(--white);border-radius:8px;overflow:hidden;transition:all .3s;box-shadow:0 2px 8px rgba(0,0,0,.08);border:1px solid var(--border)}
+    .prop:hover{transform:translateY(-8px);box-shadow:0 16px 32px rgba(0,102,204,.15);border-color:var(--blue)}
+    .prop-img{position:relative;height:200px;background:linear-gradient(135deg,rgba(0,102,204,.08),rgba(0,168,255,.08));display:flex;align-items:center;justify-content:center;font-size:3rem;overflow:hidden}
+    .prop-tag{position:absolute;top:12px;right:12px;background:var(--blue);color:var(--white);padding:6px 12px;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+    .prop-body{padding:24px}
+    .prop-price{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:var(--blue);margin-bottom:8px}
+    .prop-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:400;color:var(--obsidian);margin-bottom:8px}
+    .prop-loc{font-size:.85rem;color:var(--text-light);display:flex;align-items:center;gap:6px;margin-bottom:12px}
+    .prop-loc svg{width:14px;height:14px;stroke:var(--blue)}
+    .prop-divider{height:1px;background:var(--border);margin:12px 0}
+    .prop-feats{display:flex;flex-direction:column;gap:6px}
+    .pf{font-size:.8rem;color:var(--text-light);display:flex;align-items:center;gap:6px}
+    .pf svg{width:14px;height:14px;stroke:var(--blue);fill:none}
+    
+    /* TESTIMONIALS */
+    #testimonials{padding:80px 60px;background:var(--white)}
+    .testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:48px}
+    .testimonial{background:var(--silver);border-radius:8px;padding:32px;border-left:4px solid var(--blue);transition:all .3s}
+    .testimonial:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(0,0,0,.1)}
+    .testimonial-stars{color:var(--accent);font-size:1.1rem;margin-bottom:12px;letter-spacing:2px}
+    .testimonial-text{font-size:.95rem;color:var(--text);margin-bottom:16px;line-height:1.8;font-style:italic}
+    .testimonial-author{font-weight:700;color:var(--obsidian);font-size:.95rem}
+    .testimonial-role{font-size:.8rem;color:var(--text-light)}
+    
+    /* CONTACT */
+    #contact{padding:80px 60px;background:linear-gradient(135deg,var(--obsidian),var(--dark));color:var(--white);position:relative;overflow:hidden}
+    .contact-pattern{position:absolute;inset:0;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%23ffffff' stroke-width='0.4' opacity='0.08'%3E%3Cpath d='M30 0 L60 15 L60 45 L30 60 L0 45 L0 15Z'/%3E%3Cpath d='M30 10 L50 20 L50 40 L30 50 L10 40 L10 20Z'/%3E%3Cpath d='M30 20 L42 26 L42 34 L30 40 L18 34 L18 26Z'/%3E%3Cline x1='30' y1='0' x2='30' y2='60' /%3E%3Cline x1='0' y1='30' x2='60' y2='30' /%3E%3Cline x1='0' y1='15' x2='60' y2='45' /%3E%3Cline x1='60' y1='15' x2='0' y2='45' /%3E%3C/g%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+    .contact-wrap{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;z-index:2}
+    .contact-left h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:300;line-height:.98;margin-bottom:20px;letter-spacing:-.01em}
+    .contact-left p{font-size:.95rem;color:rgba(255,255,255,.6);margin-bottom:32px;line-height:1.8;max-width:500px}
+    .contact-info{display:flex;flex-direction:column;gap:24px}
+    .contact-item{display:flex;align-items:flex-start;gap:16px}
+    .contact-icon{width:48px;height:48px;background:rgba(0,102,204,.15);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;border:1px solid rgba(0,102,204,.3)}
+    .contact-text h3{font-size:.9rem;font-weight:600;margin-bottom:4px;letter-spacing:.05em;text-transform:uppercase}
+    .contact-text p{font-size:.85rem;color:rgba(255,255,255,.65)}
+    .contact-text a{color:var(--blue-bright);text-decoration:none;font-weight:600;transition:color .3s}
+    .contact-text a:hover{color:var(--white)}
+    
+    .contact-form{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:40px;backdrop-filter:blur(10px)}
+    .form-group{margin-bottom:20px}
+    .form-group label{display:block;font-weight:600;margin-bottom:8px;font-size:.9rem;letter-spacing:.05em}
+    .form-group input,.form-group textarea{width:100%;padding:12px 16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:6px;color:var(--white);font-family:inherit;font-size:.9rem;transition:all .3s}
+    .form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,.4)}
+    .form-group input:focus,.form-group textarea:focus{outline:none;background:rgba(255,255,255,.12);border-color:var(--blue-bright);box-shadow:0 0 0 3px rgba(0,102,204,.1)}
+    .form-group textarea{resize:vertical;min-height:120px}
+    .form-submit{background:var(--blue);color:var(--white);padding:14px 32px;border-radius:6px;border:none;font-weight:700;cursor:pointer;font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;transition:all .3s;width:100%}
+    .form-submit:hover{background:var(--blue-light);transform:translateY(-2px);box-shadow:0 8px 16px rgba(0,102,204,.3)}
+    
+    /* FOOTER */
+    footer{background:var(--obsidian);color:rgba(255,255,255,.5);padding:40px 60px;text-align:center;font-size:.85rem;border-top:1px solid rgba(255,255,255,.08)}
+    footer a{color:var(--blue-bright);text-decoration:none;transition:color .3s}
+    footer a:hover{color:var(--white)}
+    
+    /* RESPONSIVE */
+    @media(max-width:768px){
+      nav{padding:0 20px}
+      .nav-mid{display:none}
+      .hamburger{display:flex}
+      .hero-wrap{grid-template-columns:1fr;gap:40px}
+      .hero-left h1{font-size:2rem}
+      .hero-stats{flex-direction:column}
+      .hero-right{order:-1}
+      .contact-wrap{grid-template-columns:1fr;gap:40px}
+      #hero,#services,#products,#testimonials,#contact{padding:60px 20px}
+      .wrap{padding:0}
+      .svc-grid,.props-grid,.testimonials-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="dot"></div>
+<div id="ring"></div>
+
+<!-- MOBILE MENU -->
+<div class="mob" id="mob">
+  <a href="#services" onclick="mc()">Services <span class="mob-ar">الخدمات</span></a>
+  <a href="#products" onclick="mc()">Products <span class="mob-ar">المنتجات</span></a>
+  <a href="#testimonials" onclick="mc()">Reviews <span class="mob-ar">آراء العملاء</span></a>
+  <a href="#contact" onclick="mc()">Contact <span class="mob-ar">اتصل بنا</span></a>
+  <div class="mob-foot">
+    <a href="tel:+971655331195">06 533 1195</a>
+  </div>
+  <button class="mob-x" id="mobx">✕</button>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">
+    <div class="logo-emblem">
+      <svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="21,2 40,11 40,31 21,40 2,31 2,11" stroke="#0066cc" stroke-width="1.2"/>
+        <polygon points="21,8 34,15 34,27 21,34 8,27 8,15" stroke="#0066cc" stroke-width=".5" opacity=".5"/>
+        <polygon points="21,14 28,18 28,24 21,28 14,24 14,18" fill="#0066cc" opacity=".25"/>
+        <line x1="21" y1="2" x2="21" y2="40" stroke="#0066cc" stroke-width=".4" opacity=".4"/>
+        <line x1="2" y1="11" x2="40" y2="31" stroke="#0066cc" stroke-width=".3" opacity=".3"/>
+        <line x1="40" y1="11" x2="2" y2="31" stroke="#0066cc" stroke-width=".3" opacity=".3"/>
+      </svg>
+    </div>
+    <div class="logo-words">
+      <span class="en">Eminent Supplies</span>
+      <span class="ar">إيمينت سابلايز · الشارقة</span>
+    </div>
+  </a>
+  <div class="nav-mid">
+    <a href="#services">Services</a>
+    <a href="#products">Products</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-right">
+    <a href="tel:+971655331195" class="nav-phone">06 533 1195</a>
+    <a href="#contact" class="nav-cta"><span>استفسر الآن</span></a>
+  </div>
+  <button class="ham" id="ham"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=1800&q=80" alt="Premium Electrical Supplies"/>
+  </div>
+  <div class="hero-pattern"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-bottom-line"></div>
+
+  <div class="hero-wrap">
+    <div class="hero-left">
+      <div class="hero-eyebrow"><span>Premium Electrical Solutions</span></div>
+      <h1 class="hero-h1">
+        Industrial-Grade <em>Electrical</em><br/>
+        <span class="bold">Excellence</span>
+      </h1>
+      <p class="hero-desc">Eminent Supplies — your trusted partner for premium electrical components, cables, switchgear, and industrial solutions in Sharjah. Serving contractors, engineers, and businesses with uncompromising quality since day one.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-orange"><span>Request Quote</span></a>
+        <a href="https://wa.me/971655331195?text=Hi%20Eminent%20Supplies%2C%20I%20need%20electrical%20supplies" target="_blank" class="btn-ghost-w">💬 WhatsApp</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="hc-icon"><svg viewBox="0 0 24 24"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg></div>
+        <div>
+          <span class="hc-val">4.9★ Google Rated</span>
+          <span class="hc-sub">Verified Agency</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hc-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div>
+          <span class="hc-val">Industrial Area 15</span>
+          <span class="hc-sub">Sharjah, UAE</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hc-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.22 1.19 2 2 0 012.2 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+        <div>
+          <span class="hc-val">06 533 1195</span>
+          <span class="hc-sub">Call or WhatsApp</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hc-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <div>
+          <span class="hc-val">Full Services</span>
+          <span class="hc-sub">Shop · Pickup · Delivery</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat">
+        <span class="hstat-n">4.9★</span>
+        <span class="hstat-en">Google Rating</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-n">15+</span>
+        <span class="hstat-en">Years Experience</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-n">500+</span>
+        <span class="hstat-en">Happy Clients</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hs-line"></div>
+    <span class="hs-text">اكتشف المزيد</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-inner">
+    <div class="mk arabic">كابلات كهربائية</div><div class="mk-sep">◆</div>
+    <div class="mk">Premium Cables</div><div class="mk-sep">◆</div>
+    <div class="mk arabic">لوحات توزيع</div><div class="mk-sep">◆</div>
+    <div class="mk">Switchgear</div><div class="mk-sep">◆</div>
+    <div class="mk arabic">إضاءة صناعية</div><div class="mk-sep">◆</div>
+    <div class="mk">Industrial Lighting</div><div class="mk-sep">◆</div>
+    <div class="mk arabic">مكونات كهربائية</div><div class="mk-sep">◆</div>
+    <div class="mk">Electrical Components</div><div class="mk-sep">◆</div>
+    <div class="mk arabic">كابلات كهربائية</div><div class="mk-sep">◆</div>
+    <div class="mk">Premium Cables</div><div class="mk-sep">◆</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="svc-head reveal">
+      <div>
+        <div class="sec-eyebrow"><span class="en">Our Services</span></div>
+        <h2 class="sec-h">Complete <em>Electrical</em><br/>Solutions</h2>
+      </div>
+      <p class="sec-p">From premium cables to industrial switchgear, we provide comprehensive electrical supplies with expert guidance and reliable service.</p>
+    </div>
+    <div class="svc-grid reveal">
+      <div class="svc">
+        <div class="svc-num">١</div>
+        <div class="svc-name">Premium Cables & Wires</div>
+        <p class="svc-desc">High-quality single and multi-core cables for residential, commercial, and industrial applications. All certified and tested.</p>
+      </div>
+      <div class="svc">
+        <div class="svc-num">٢</div>
+        <div class="svc-name">Switchgear & Panels</div>
+        <p class="svc-desc">Professional-grade MCBs, breakers, distribution boards, and safety switches for complete electrical safety.</p>
+      </div>
+      <div class="svc">
+        <div class="svc-num">٣</div>
+        <div class="svc-name">Industrial Lighting</div>
+        <p class="svc-desc">Energy-efficient LED and traditional lighting solutions for every application and space requirement.</p>
+      </div>
+      <div class="svc">
+        <div class="svc-num">٤</div>
+        <div class="svc-name">Professional Tools</div>
+        <p class="svc-desc">Testing equipment, installation tools, and safety gear for professional electrical contractors.</p>
+      </div>
+      <div class="svc">
+        <div class="svc-num">٥</div>
+        <div class="svc-name">Industrial Components</div>
+        <p class="svc-desc">Motors, starters, transformers, and control systems for heavy-duty industrial applications.</p>
+      </div>
+      <div class="svc">
+        <div class="svc-num">٦</div>
+        <div class="svc-name">Bulk & Wholesale</div>
+        <p class="svc-desc">Special pricing for contractors and large-scale projects with flexible payment terms.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="wrap">
+    <div class="props-head reveal">
+      <div>
+        <div class="sec-eyebrow"><span class="en">Featured Products</span></div>
+        <h2 class="sec-h">Our Premium <em>Inventory</em></h2>
+      </div>
+      <a href="#contact" class="btn-orange" style="white-space:nowrap"><span>Browse All →</span></a>
+    </div>
+    <div class="props-grid reveal">
+      <div class="prop">
+        <div class="prop-img">🔌</div>
+        <div class="prop-body">
+          <div class="prop-price">From AED 50</div>
+          <div class="prop-name">Electrical Cables</div>
+          <div class="prop-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Various Gauges · Certified</div>
+          <div class="prop-divider"></div>
+          <div class="prop-feats">
+            <span class="pf"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Single & Multi-core</span>
+            <span class="pf"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>All Standards</span>
+          </div>
+        </div>
+      </div>
+      <div class="prop">
+        <div class="prop-img">⚙️</div>
+        <div class="prop-body">
+          <div class="prop-price">From AED 150</div>
+          <div class="prop-name">Switchgear & Breakers</div>
+          <div class="prop-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Professional Grade</div>
+          <div class="prop-divider"></div>
+          <div class="prop-feats">
+            <span class="pf"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>MCBs & Safety Switches</span>
+            <span class="pf"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Distribution Boards</span>
+          </div>
+        </div>
+      </div>
+      <div class="prop">
+        <div class="prop-img">💡</div>
+        <div class="prop-body">
+          <div class="prop-price">From AED 80</div>
+          <div class="prop-name">Industrial Lighting</div>
+          <div class="prop-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Energy Efficient</div>
+          <div class="prop-divider"></div>
+          <div class="prop-feats">
+            <span class="pf"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>LED & Traditional</span>
+            <span class="pf"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Indoor & Outdoor</span>
+          </div>
+        </div>
+      </div>
+      <div class="prop">
+        <div class="prop-img">🔧</div>
+        <div class="prop-body">
+          <div class="prop-price">From AED 120</div>
+          <div class="prop-name">Professional Tools</div>
+          <div class="prop-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Contractor Grade</div>
+          <div class="prop-divider"></div>
+          <div class="prop-feats">
+            <span class="pf"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Testing Equipment</span>
+            <span class="pf"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Safety Gear</span>
+          </div>
+        </div>
+      </div>
+      <div class="prop">
+        <div class="prop-img">🏭</div>
+        <div class="prop-body">
+          <div class="prop-price">From AED 500</div>
+          <div class="prop-name">Industrial Components</div>
+          <div class="prop-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Heavy Duty</div>
+          <div class="prop-divider"></div>
+          <div class="prop-feats">
+            <span class="pf"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Motors & Starters</span>
+            <span class="pf"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Transformers</span>
+          </div>
+        </div>
+      </div>
+      <div class="prop">
+        <div class="prop-img">📦</div>
+        <div class="prop-body">
+          <div class="prop-price">Custom Quotes</div>
+          <div class="prop-name">Bulk Orders</div>
+          <div class="prop-loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Wholesale Pricing</div>
+          <div class="prop-divider"></div>
+          <div class="prop-feats">
+            <span class="pf"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Special Rates</span>
+            <span class="pf"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Fast Delivery</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="svc-head reveal">
+      <div>
+        <div class="sec-eyebrow"><span class="en">Client Reviews</span></div>
+        <h2 class="sec-h">Trusted by <em>Professionals</em></h2>
+      </div>
+      <p class="sec-p">Contractors, engineers, and businesses across Sharjah rely on Eminent Supplies for quality, reliability, and expert service.</p>
+    </div>
+    <div class="testimonials-grid reveal">
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Eminent Supplies is our trusted partner for all electrical components. Outstanding quality, competitive pricing, and exceptional service. Highly recommended!"</p>
+        <div class="testimonial-author">Ahmed Al Mansouri</div>
+        <div class="testimonial-role">Electrical Contractor</div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Best electrical supply store in Sharjah. Their team is knowledgeable, stock is always available, and delivery is reliable. We've been customers for 5+ years."</p>
+        <div class="testimonial-author">Fatima Al Zahra</div>
+        <div class="testimonial-role">Project Manager</div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Professional service, quality products, and fair prices. They helped us source specific industrial components for our project. Excellent!"</p>
+        <div class="testimonial-author">Mohammed Hassan</div>
+        <div class="testimonial-role">Building Contractor</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-pattern"></div>
+  <div class="contact-wrap">
+    <div class="contact-left">
+      <h2>Ready to Order?</h2>
+      <p>Whether you need a single component or bulk supplies for a major project, we're here to help. Contact us today for a quote or to discuss your electrical supply requirements.</p>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-text">
+            <h3>Location</h3>
+            <p>Shop No. 3, Toufiq K<br/>Industrial Area 15<br/>Sharjah, UAE</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-text">
+            <h3>Phone</h3>
+            <p><a href="tel:+971655331195">06 533 1195</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💬</div>
+          <div class="contact-text">
+            <h3>WhatsApp</h3>
+            <p><a href="https://wa.me/971655331195" target="_blank">+971 6 533 1195</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⏰</div>
+          <div class="contact-text">
+            <h3>Hours</h3>
+            <p>Open Daily<br/>Closes 7 PM</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="Full name" required/>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="your@email.com" required/>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="Your phone" required/>
+        </div>
+        <div class="form-group">
+          <label for="message">Your Requirements</label>
+          <textarea id="message" name="message" placeholder="Tell us what you need..." required></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Quote Request</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span style="font-weight:600">Eminent Supplies</span>. All rights reserved. | <a href="tel:+971655331195">06 533 1195</a> | Industrial Area 15, Sharjah</p>
+  <p style="margin-top:12px">Premium Electrical Supplies • Cables • Switchgear • Lighting • Industrial Components • Wholesale Pricing</p>
+</footer>
+
+<script>
+  // Custom cursor
+  const dot = document.getElementById('dot');
+  const ring = document.getElementById('ring');
+  
+  document.addEventListener('mousemove', (e) => {
+    dot.style.left = e.clientX + 'px';
+    dot.style.top = e.clientY + 'px';
+    ring.style.left = (e.clientX - 15) + 'px';
+    ring.style.top = (e.clientY - 15) + 'px';
+  });
+  
+  document.addEventListener('mousedown', () => {
+    ring.style.width = '24px';
+    ring.style.height = '24px';
+    ring.style.borderColor = 'rgba(0,102,204,.8)';
+  });
+  
+  document.addEventListener('mouseup', () => {
+    ring.style.width = '30px';
+    ring.style.height = '30px';
+    ring.style.borderColor = 'rgba(0,102,204,.4)';
+  });
+  
+  // Nav sticky
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 50) nav.classList.add('stuck');
+    else nav.classList.remove('stuck');
+  });
+  
+  // Mobile menu
+  const ham = document.getElementById('ham');
+  const mob = document.getElementById('mob');
+  const mobx = document.getElementById('mobx');
+  
+  ham.addEventListener('click', () => mob.classList.add('on'));
+  mobx.addEventListener('click', () => mob.classList.remove('on'));
+  
+  function mc(){
+    mob.classList.remove('on');
+  }
+  
+  // Form submission
+  function handleSubmit(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const phone = document.getElementById('phone').value;
+    const message = document.getElementById('message').value;
+    const whatsappMsg = `Hi Eminent Supplies, I'm ${name}. ${message}. Please contact me at ${phone}`;
+    window.open(`https://wa.me/971655331195?text=${encodeURIComponent(whatsappMsg)}`, '_blank');
+    e.target.reset();
+  }
+  
+  // Scroll animations
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.style.animation = 'fadeUp .9s ease both';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold: .1});
+  
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
